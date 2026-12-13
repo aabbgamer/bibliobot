@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bibliobot"
+version = "1.1.0"
+description = "Bot de Telegram para ler, descobrir e brincar com livros legais (Gutenberg, Open Library, acesso aberto)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "python-telegram-bot[job-queue]>=21.6,<22",
+    "httpx>=0.27,<1",
+    "Pillow>=10.1",
+    "python-dotenv>=1.0",
+    # O Biblio original fica de fora daqui de propósito: ele precisa ser instalado
+    # com --no-deps (ver requirements-biblio.txt) para não trazer o cliente do
+    # Anna's Archive.
+]
+
+[project.optional-dependencies]
+barcode = ["zxing-cpp>=2.2"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "zxing-cpp>=2.2"]
+
+[project.scripts]
+bibliobot = "bot.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["bot*", "nucleo*"]

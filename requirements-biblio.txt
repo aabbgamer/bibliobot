@@ -1,0 +1,7 @@
+# Biblio original, sem nenhuma alteração, fixado num commit.
+# Instale SEMPRE com --no-deps:
+#   pip install --no-deps -r requirements-biblio.txt
+# O bot usa só o módulo biblio_cli._vendor.folio, que precisa apenas da biblioteca
+# padrão do Python. O --no-deps evita instalar o cliente do Anna's Archive
+# (annas-archive-cli), que o Biblio declara como dependência e o bot não usa.
+biblio-cli @ git+https://github.com/thomasetienne/biblio@db0cffc5bb1d892afc100f3d11f89a95fdc2fa04

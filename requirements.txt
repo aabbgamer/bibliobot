@@ -1,0 +1,6 @@
+python-telegram-bot[job-queue]>=21.6,<22
+httpx>=0.27,<1
+Pillow>=10.1
+python-dotenv>=1.0
+# Opcional: leitura de código de barras por foto
+zxing-cpp>=2.2
